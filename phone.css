@@ -1,0 +1,289 @@
+/* =========================================
+   TÉLÉPHONE PERSONNALISABLE
+   ========================================= */
+
+.sms-abby {
+    --sms-coque: #646e88;
+    --sms-fond: #19212f;
+    --sms-barre: #10151e;
+    --sms-envoye: #26292a;
+    --sms-recu: #035e74;
+    --sms-texte-envoye: #d5d5d5;
+    --sms-texte-recu: #d5d5d5;
+    --sms-texte: #d5d5d5;
+    --sms-accent: #035e74;
+    --sms-bordure-envoye: transparent;
+    --sms-bordure-recu: transparent;
+
+    position: relative;
+    width: 275px;
+    height: 505px;
+    margin: 20px auto;
+    background: var(--sms-coque);
+    border: 4px solid #96989c;
+    border-radius: 30px;
+    box-shadow:
+        inset 0 0 0 2px #353535,
+        inset 0 0 8px rgba(0,0,0,.4),
+        0 0 0 1px #555;
+    font-family: Arial, sans-serif;
+    font-weight: normal;
+    text-transform: none;
+    letter-spacing: normal;
+    text-align: left;
+}
+
+.sms-abby,
+.sms-abby * {
+    box-sizing: border-box;
+}
+
+/* CAMÉRA AVANT */
+
+.sms-abby::before {
+    content: "";
+    position: absolute;
+    top: 21px;
+    left: calc(50% - 44px);
+    width: 8px;
+    height: 8px;
+    background: #101622;
+    border: 1px solid #454545;
+    border-radius: 50%;
+}
+
+/* HAUT-PARLEUR */
+
+.sms-abby::after {
+    content: "";
+    position: absolute;
+    top: 23px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 46px;
+    height: 5px;
+    background: #292929;
+    border-radius: 10px;
+    box-shadow: inset 0 1px 2px #111;
+}
+
+/* ÉCRAN */
+
+.sms-abby-ecran {
+    position: absolute;
+    top: 47px;
+    left: 8px;
+    right: 8px;
+    bottom: 57px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--sms-fond);
+    border: 3px solid #101010;
+    border-radius: 4px;
+    color: var(--sms-texte);
+}
+
+/* EN-TÊTE */
+
+.sms-abby-header {
+    position: relative;
+    flex-shrink: 0;
+    height: 60px;
+    background: var(--sms-barre);
+    border-bottom: 1px solid var(--sms-texte);
+}
+
+.sms-abby-heure {
+    position: absolute;
+    top: 6px;
+    left: 5px;
+    font-size: 12px;
+    line-height: 14px;
+}
+
+.sms-abby-batterie {
+    position: absolute;
+    top: 6px;
+    right: 10px;
+    width: 18px;
+    height: auto;
+}
+
+.sms-abby-contact {
+    position: absolute;
+    top: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+}
+
+.sms-abby-avatar {
+    display: block;
+    width: 32px;
+    height: 32px;
+    object-fit: cover;
+    border: 1px solid #000;
+    border-radius: 50%;
+}
+
+.sms-abby-nom {
+    font-size: 12px;
+    line-height: 14px;
+}
+
+.sms-abby-retour,
+.sms-abby-details {
+    position: absolute;
+    bottom: 4px;
+    font-size: 9px;
+    line-height: 12px;
+    color: var(--sms-accent);
+}
+
+.sms-abby-retour {
+    left: 5px;
+}
+
+.sms-abby-details {
+    right: 8px;
+}
+
+/* CONVERSATION */
+
+.sms-abby-conversation {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+    padding: 14px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: #606060 transparent;
+}
+
+/* BULLES DE MESSAGES */
+
+.sms-abby-message {
+    --bulle-fond: var(--sms-envoye);
+    --bulle-texte: var(--sms-texte-envoye);
+    --bulle-bordure: var(--sms-bordure-envoye);
+
+    position: relative;
+    isolation: isolate;
+    flex-shrink: 0;
+    align-self: flex-end;
+    width: 80%;
+    padding: 8px 10px;
+    background: var(--bulle-fond);
+    border: 1px solid var(--bulle-bordure);
+    border-radius: 11px;
+    color: var(--bulle-texte);
+    font-size: 11px;
+    line-height: 15px;
+    text-align: justify;
+    overflow-wrap: anywhere;
+}
+
+/* POINTE DES MESSAGES ENVOYÉS */
+
+.sms-abby-message::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    right: -7px;
+    bottom: 0;
+    width: 14px;
+    height: 14px;
+    background: var(--bulle-fond);
+    clip-path: polygon(
+        0 0,
+        45% 0,
+        65% 55%,
+        100% 100%,
+        35% 85%,
+        0 100%
+    );
+}
+
+/* MESSAGES REÇUS */
+
+.sms-abby-message.sms-abby-recu {
+    --bulle-fond: var(--sms-recu);
+    --bulle-texte: var(--sms-texte-recu);
+    --bulle-bordure: var(--sms-bordure-recu);
+
+    align-self: flex-start;
+}
+
+/* POINTE DES MESSAGES REÇUS */
+
+.sms-abby-message.sms-abby-recu::after {
+    right: auto;
+    left: -7px;
+    transform: scaleX(-1);
+}
+
+/* BARRE DE SAISIE */
+
+.sms-abby-footer {
+    flex-shrink: 0;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 6px 12px;
+    background: var(--sms-barre);
+    border-top: 1px solid var(--sms-texte);
+}
+
+.sms-abby-photo {
+    width: 18px;
+    height: auto;
+}
+
+.sms-abby-saisie {
+    flex: 1;
+    min-width: 0;
+    padding: 4px 10px;
+    background: var(--sms-fond);
+    border: 1px solid var(--sms-texte);
+    border-radius: 20px;
+    color: var(--sms-texte);
+    font-size: 9px;
+    line-height: 12px;
+    text-align: left;
+}
+
+.sms-abby-envoyer {
+    color: var(--sms-texte);
+    font-size: 9px;
+    line-height: 12px;
+}
+
+/* BOUTON PRINCIPAL */
+
+.sms-abby-home {
+    position: absolute;
+    bottom: 7px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 44px;
+    height: 44px;
+    background: radial-gradient(
+        circle,
+        #414141 0%,
+        #303030 65%,
+        #242424 100%
+    );
+    border: 1px solid #525252;
+    border-radius: 50%;
+    box-shadow: inset 0 0 5px rgba(0,0,0,.5);
+}
