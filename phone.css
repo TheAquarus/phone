@@ -102,12 +102,46 @@
     line-height: 14px;
 }
 
+/* JAUGE DE BATTERIE PERSONNALISABLE */
+
 .sms-abby-batterie {
+    --batterie: 100%;
+    --batterie-couleur: #d5d5d5;
+
     position: absolute;
-    top: 6px;
-    right: 10px;
-    width: 18px;
-    height: auto;
+    top: 9px;
+    right: 12px;
+    width: 16px;
+    height: 8px;
+    margin: 0;
+    padding: 1px;
+    border: 1px solid #969696;
+    border-radius: 2px;
+    background: transparent;
+}
+
+/* Niveau de charge */
+
+.sms-abby-batterie::before {
+    content: "";
+    display: block;
+    width: clamp(0%, var(--batterie), 100%);
+    height: 100%;
+    background: var(--batterie-couleur);
+    border-radius: 1px;
+}
+
+/* Extrémité de la batterie */
+
+.sms-abby-batterie::after {
+    content: "";
+    position: absolute;
+    top: 1px;
+    right: -3px;
+    width: 2px;
+    height: 4px;
+    background: #969696;
+    border-radius: 0 1px 1px 0;
 }
 
 .sms-abby-contact {
